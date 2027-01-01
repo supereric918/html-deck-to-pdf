@@ -37,7 +37,7 @@ The catch is the last mile. The moment you press Print in a browser, everything 
 **`html-deck-to-pdf`** nails that final mile in one deterministic CLI pipeline: **static pre-flight check → headless render → pixel/geometry verify → Poppler layout lint → offline font subsetting**.
 
 <p align="center">
-  <img src="assets/before-after-en.png" width="900" alt="Default browser print (20.3% dead white band) vs. html-deck-to-pdf exact 16:9 full-bleed offline PDF" />
+  <img src="assets/before-after-en.jpg" width="900" alt="3-step comparison: AI direct .pptx vs. HTML browser print vs. html-deck-to-pdf exact 16:9 full-bleed offline PDF" />
 </p>
 
 ---

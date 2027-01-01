@@ -37,7 +37,7 @@
 **`html-deck-to-pdf`** 专门打通「AI 写 HTML → 交付高清离线 PDF」这最后一公里，把一整串真实返工收进一条命令行：**静态自检 → 确定性无头渲染 → 尺寸与着墨量测 → Poppler 版式体检 → Google Fonts 按字裁剪离线化**。
 
 <p align="center">
-  <img src="assets/before-after-zh.png" width="900" alt="浏览器直接打印（20.3% 死白空带）与一稿过精确 16:9 满版离线 PDF 真实对比" />
+  <img src="assets/before-after-zh.jpg" width="900" alt="三联递进对比：AI 直出 .pptx vs HTML 浏览器直接打印 vs html-deck-to-pdf 一稿过精确 16:9 满版离线 PDF" />
 </p>
 
 ---
