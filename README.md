@@ -36,6 +36,10 @@ The catch is the last mile. The moment you press Print in a browser, everything 
 
 **`html-deck-to-pdf`** nails that final mile in one deterministic CLI pipeline: **static pre-flight check → headless render → pixel/geometry verify → Poppler layout lint → offline font subsetting**.
 
+<p align="center">
+  <img src="assets/before-after-en.png" width="900" alt="Default browser print (20.3% dead white band) vs. html-deck-to-pdf exact 16:9 full-bleed offline PDF" />
+</p>
+
 ---
 
 ## The Three Iron Laws of 16:9 HTML-to-PDF
@@ -57,6 +61,10 @@ html-deck-to-pdf init-css print-169.css
 ---
 
 ## 30-Second Quick Start
+
+> **No terminal? Let your AI agent install and run it for you.**  
+> Paste this into Claude Code, Cursor, Antigravity, or OpenCode:  
+> `Read https://github.com/supereric918/html-deck-to-pdf, install the CLI and SKILL.md for my environment, and render my HTML deck into an exact 16:9 offline PDF with layout lint passing.`
 
 Requires **Python 3.10+**. Core CLI uses the Python standard library only.
 
