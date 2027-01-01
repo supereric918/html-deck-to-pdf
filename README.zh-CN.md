@@ -60,7 +60,7 @@ html-deck-to-pdf init-css print-169.css
 
 环境要求：**Python 3.10+**。核心 CLI 仅依赖 Python 标准库。
 
-### 方式一：一行试用（推送后可用；PyPI 发包计划中）
+### 方式一：一行试用（支持直接从 GitHub 运行；PyPI 发包计划中）
 
 ```bash
 # 免全局安装直接试用（需 uv）
@@ -278,10 +278,6 @@ mkdir -p .claude/skills/html-deck-to-pdf && cp SKILL.md .claude/skills/html-deck
 
 ### 下一站预告
 **`bbridge`** · `camera-tuner` · `quota-widget` · `mic-pause` · `macos-cu`
-
----
-
-如果 `html-deck-to-pdf` 帮你保住过一份对外提案的排版和字体，欢迎点颗 **Star** 收藏，也方便其他做汇报的朋友找到它。
 
 ---
 

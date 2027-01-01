@@ -60,7 +60,7 @@ html-deck-to-pdf init-css print-169.css
 
 Requires **Python 3.10+**. Core CLI uses the Python standard library only.
 
-### Option A — One-line trial (available once pushed; PyPI release planned)
+### Option A — One-line trial (direct from GitHub; PyPI release planned)
 
 ```bash
 # Run once without installing globally (requires uv)
@@ -278,10 +278,6 @@ Follow **[@supereric918](https://github.com/supereric918)** for upcoming drops �
 
 ### Next Drops
 **`bbridge`** · `camera-tuner` · `quota-widget` · `mic-pause` · `macos-cu`
-
----
-
-If `html-deck-to-pdf` saved a client deck from shrinking or dropping fonts offline, consider giving it a **Star** — it stays in your starred list and helps other builders find it.
 
 ---
 
