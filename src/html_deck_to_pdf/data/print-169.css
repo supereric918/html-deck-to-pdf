@@ -1,0 +1,115 @@
+/* ============================================================================
+   html-deck-to-pdf: Standard 16:9 Full-Bleed Print Stylesheet (v1)
+   ----------------------------------------------------------------------------
+   Usage:
+     Paste this stylesheet into the LAST <style> block of your HTML deck
+     (after all slide styles and before any scripts), or link it with:
+       <link rel="stylesheet" href="print-169.css">
+
+   Three Iron Laws for reproducible 16:9 HTML-to-PDF rendering:
+     1. Declare explicit @page dimensions: `@page { size: 1920px 1080px; margin: 0; }`.
+        Writing only `size: landscape` lets Chromium fall back to A4/Letter paper,
+        leaving a dead band below 16:9 slides.
+     2. Never inject or mutate @page dynamically via JavaScript using
+        window.innerWidth / window.innerHeight. Print output becomes tied to the
+        viewer's window ratio and breaks reproducibility.
+     3. Scope responsive breakpoints to screen only:
+        `@media screen and (max-width: 860px)`.
+        A bare `@media (max-width: 860px)` triggers against paper width during
+        printing and collapses desktop slides into a mobile layout.
+
+   Render with:
+     html-deck-to-pdf render deck.html
+   (Locks --window-size=1920,1080 so viewport-aware decks stay deterministic.)
+   ============================================================================ */
+
+/* Paper canvas: 16:9 = 1920x1080 px @96dpi (1440x810 pt), zero margins */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  /* Disable screen scrollbars and outer viewport clipping */
+  html,
+  body {
+    width: 1920px !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Flatten deck containers that use flex/grid centering or gaps on screen */
+  .deck,
+  .slides,
+  .pages {
+    display: block !important;
+    width: 1920px !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Show every slide on its own exact 16:9 page; !important overrides inline JS sizing */
+  .s,
+  .slide,
+  .frame,
+  section.slide {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: hidden !important;
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .s:last-child,
+  .slide:last-child,
+  .frame:last-child,
+  section.slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Hide interactive screen-only chrome */
+  .nav,
+  .dots,
+  .pg,
+  .brand,
+  .bar,
+  .hint,
+  .progress,
+  .toolbar {
+    display: none !important;
+  }
+
+  /* Preserve dark/tinted backgrounds and disable transient animations & shadows */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Optional content-column helper for fixed readable line lengths */
+  .w {
+    max-width: 1120px;
+  }
+}

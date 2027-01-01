@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>html-deck-to-pdf — Demo 16:9 Deck</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-dark-card: #1e293b;
+      --bg-light: #f8fafc;
+      --bg-light-card: #ffffff;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #f1f5f9;
+      --ink-light-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border-light: #e2e8f0;
+      --border-dark: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 1920px;
+      height: 1080px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: #020617;
+      color: var(--ink-light);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      padding: 88px 112px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide--dark {
+      background: radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.16), transparent 44%), var(--bg-dark);
+      color: var(--ink-light);
+    }
+
+    .slide--light {
+      background: var(--bg-light);
+      color: var(--ink-dark);
+    }
+
+    .kicker {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .slide--light .kicker {
+      color: var(--accent-dark);
+    }
+
+    h1 {
+      font-size: 86px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 1380px;
+    }
+
+    h2 {
+      font-size: 56px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .lead {
+      font-size: 30px;
+      line-height: 1.48;
+      color: var(--ink-light-muted);
+      max-width: 1060px;
+      margin-top: 30px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .metric {
+      border-top: 2px solid var(--border-dark);
+      padding-top: 22px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ink-light);
+      letter-spacing: -0.02em;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      font-size: 22px;
+      color: var(--ink-light-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+    }
+
+    .slide--light .card {
+      min-height: 460px;
+    }
+
+    .card {
+      background: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide--dark .card {
+      background: var(--bg-dark-card);
+      border-color: var(--border-dark);
+    }
+
+    .badge {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+
+    .slide--dark .badge {
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 22px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .slide--dark .card p {
+      color: var(--ink-light-muted);
+    }
+
+    .code-line {
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin-top: auto;
+      white-space: pre;
+    }
+
+    .pipeline-cmd {
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 22px;
+      line-height: 1.75;
+      background: #020617;
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 34px 40px;
+      color: #bae6fd;
+      margin-top: 44px;
+      white-space: pre;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 22px;
+      font-size: 20px;
+      color: var(--ink-light-muted);
+    }
+
+    .slide--light .footer {
+      border-top-color: var(--border-light);
+      color: var(--ink-muted);
+    }
+
+    .slide-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .hint {
+      position: fixed;
+      right: 28px;
+      bottom: 24px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      font-size: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      z-index: 10;
+    }
+
+    @media screen {
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .deck {
+        transform-origin: center center;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .hero-meta,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Bundled print-169.css rules (must stay in the final style block) */
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .deck {
+        display: block !important;
+        width: 1920px !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        transform: none !important;
+      }
+
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        margin: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        overflow: hidden !important;
+        page-break-after: always;
+        break-after: page;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .hint {
+        display: none !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <section class="slide slide--dark active">
+      <div>
+        <div class="kicker">Open-Source Demo Deck · 16:9 Canvas</div>
+        <h1>Quarterly Architecture Review</h1>
+        <p class="lead">
+          Three deterministic slides built for exact 1920×1080 PDF output. Zero network dependencies. Zero Dock bounce.
+        </p>
+      </div>
+
+      <div>
+        <div class="hero-meta">
+          <div class="metric">
+            <strong>1920 × 1080 px</strong>
+            <span>Exact 16:9 canvas (1440 × 810 pt)</span>
+          </div>
+          <div class="metric">
+            <strong>0 External Assets</strong>
+            <span>Identical output online and offline</span>
+          </div>
+          <div class="metric">
+            <strong>3 Automated Gates</strong>
+            <span>Static check, ink verify, layout lint</span>
+          </div>
+        </div>
+        <div class="footer" style="margin-top: 44px;">
+          <span>html-deck-to-pdf · Example Deck</span>
+          <span class="slide-num">1</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--light">
+      <div>
+        <div class="kicker">Design Discipline</div>
+        <h2>Three Iron Laws of HTML-to-PDF</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">Law A</span>
+            <h3>Explicit @page Dimensions</h3>
+            <p>
+              Writing only <code>size: landscape</code> falls back to A4 paper. That leaves a dead band under each slide.
+            </p>
+            <div class="code-line">@page { size: 1920px 1080px; margin: 0; }</div>
+          </article>
+          <article class="card">
+            <span class="badge">Law B</span>
+            <h3>Keep @page Static</h3>
+            <p>
+              Dynamic JavaScript sizing reads <code>window.innerWidth</code>. Prints drift whenever window ratios change.
+            </p>
+            <div class="code-line">/* Lock sizing in CSS, never JS */</div>
+          </article>
+          <article class="card">
+            <span class="badge">Law C</span>
+            <h3>Scope Breakpoints to Screen</h3>
+            <p>
+              Bare <code>max-width</code> rules match PDF paper width. Desktop columns collapse into a mobile stack.
+            </p>
+            <div class="code-line">@media screen and (max-width: 860px) {}</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>html-deck-to-pdf · Example Deck</span>
+        <span class="slide-num">2</span>
+      </div>
+    </section>
+
+    <section class="slide slide--dark">
+      <div>
+        <div class="kicker">Verification Pipeline</div>
+        <h2>Ship Verified PDFs in Three Commands</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">Stage A</span>
+            <h3>Static Pre-Flight</h3>
+            <p>
+              Flag missing <code>@page</code> rules and bare breakpoints. Catch missing local files and external CDNs first.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">Stage B</span>
+            <h3>Deterministic Render</h3>
+            <p>
+              Render via <code>chrome-headless-shell</code> at 1920×1080. Verify page count, ratio, and ink coverage.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">Stage C</span>
+            <h3>Layout Lint</h3>
+            <p>
+              Read word boxes with Poppler. Catch edge overflow, duplicate page numbers, tiny text, and baseline drift.
+            </p>
+          </article>
+        </div>
+
+        <div class="pipeline-cmd">$ html-deck-to-pdf check examples/demo-deck.html
+$ html-deck-to-pdf render examples/demo-deck.html --out demo-deck.pdf --offline-check
+$ html-deck-to-pdf lint demo-deck.pdf --strict</div>
+      </div>
+
+      <div class="footer">
+        <span>html-deck-to-pdf · Example Deck</span>
+        <span class="slide-num">3</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="hint">← / → to navigate slides</div>
+
+  <script>
+    (function () {
+      const deck = document.getElementById("deck");
+      const slides = Array.from(deck.querySelectorAll(".slide"));
+      let idx = 0;
+
+      function fitScreen() {
+        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        deck.style.transform = "scale(" + scale.toFixed(4) + ")";
+      }
+
+      function show(next) {
+        idx = (next + slides.length) % slides.length;
+        slides.forEach(function (el, i) {
+          el.classList.toggle("active", i === idx);
+        });
+      }
+
+      window.addEventListener("resize", fitScreen);
+      window.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === " ") show(idx + 1);
+        if (ev.key === "ArrowLeft") show(idx - 1);
+      });
+      fitScreen();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# html-deck-to-pdf
+
+> Deterministic 16:9 HTML slide deck to offline PDF CLI with static pre-flight check, Poppler layout lint, and CJK/Latin font subsetting.
+
+## Problem Solved
+AI models are naturally much better at HTML/CSS than `.pptx`—making HTML → PDF the strongest workflow for executive decks and client proposals. Standard browser printing breaks that last mile (A4 fallback leaving a 20.3% white band, media queries collapsing desktop layouts, offline font fallback, and macOS Chrome Dock bounce). `html-deck-to-pdf` locks exact 16:9 full-bleed output (`1440x810 pt`), lints every page for cutoffs/overlaps, and subsets local fonts down to only characters used.
+
+## Key Facts
+- License: MIT
+- Core CLI dependencies: Python 3.10+ stdlib only (optional `fonttools`/`poppler` for subsetting & layout lint)
+- Enforces the 3 Iron Laws of 16:9 HTML-to-PDF: explicit `@page` size, static CSS rules, `screen`-scoped mobile breakpoints
+- Quiet headless rendering via `chrome-headless-shell` (zero macOS Dock bounce)
+- Includes `print-169.css` generator (`init-css`) and `SKILL.md` for AI coding agents
+
+## Quick Start
+```bash
+uvx --from git+https://github.com/supereric918/html-deck-to-pdf html-deck-to-pdf build examples/demo-deck.html
+```
+
+## Key Files
+- [README (EN)](https://github.com/supereric918/html-deck-to-pdf/blob/main/README.md)
+- [README (ZH)](https://github.com/supereric918/html-deck-to-pdf/blob/main/README.zh-CN.md)
+- [Agent Skill](https://github.com/supereric918/html-deck-to-pdf/blob/main/SKILL.md)
