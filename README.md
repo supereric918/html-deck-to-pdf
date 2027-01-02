@@ -1,12 +1,12 @@
 <div align="center">
 
+**English** &nbsp;|&nbsp; **[👉 简体中文文档 (Chinese)](README.zh-CN.md)**
+
 # `html-deck-to-pdf`
 
 **Use what AI does best—HTML—and ship client-ready 16:9 PDFs on the first pass.**
 
 *Python stdlib core · `init-css` 16:9 print boilerplate · Pixel-exact `1440×810 pt` full-bleed · Poppler page-by-page layout lint · CJK/Latin font subsetting for offline delivery · Zero macOS Dock bounce · Bundled `SKILL.md`.*
-
-English | [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/supereric918/html-deck-to-pdf/actions/workflows/ci.yml/badge.svg)](https://github.com/supereric918/html-deck-to-pdf/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
@@ -285,7 +285,7 @@ If `html-deck-to-pdf` just saved you from another round of broken print previews
 | [**visual-qa**](https://github.com/supereric918/visual-qa) | 4-viewport visual QA contact sheet & 9 deterministic DOM/optical checks in ~2.5s warm |
 | [**mcp-http-gateway**](https://github.com/supereric918/mcp-http-gateway) | Zero-dependency lazy-start HTTP gateway for `stdio` MCP servers — idles down to **0 MB RAM** |
 | [**nomos**](https://github.com/supereric918/nomos) | ~9 KB agent-native operating protocol: 8 red lines, CTO stop gate & self-built user profile |
-| [**amber**](https://github.com/supereric918/amber) | Multi-agent shared memory & registry MCP server (PostgreSQL + pgvector) with DB-enforced tamper resistance · `AGPL-3.0 + Commercial` |
+| [**amber**](https://github.com/supereric918/amber) | Multi-agent shared memory & registry MCP server (PostgreSQL 17 + pgvector) with DB-enforced tamper resistance · `AGPL-3.0 + Commercial` |
 
 ### Next Drops
 **`bbridge`** · `camera-tuner` · `quota-widget` · `mic-pause` · `macos-cu`
