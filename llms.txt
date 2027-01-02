@@ -6,7 +6,7 @@
 AI models are naturally much better at HTML/CSS than `.pptx`—making HTML → PDF the strongest workflow for executive decks and client proposals. Standard browser printing breaks that last mile (A4 fallback leaving a 20.3% white band, media queries collapsing desktop layouts, offline font fallback, and macOS Chrome Dock bounce). `html-deck-to-pdf` locks exact 16:9 full-bleed output (`1440x810 pt`), lints every page for cutoffs/overlaps, and subsets local fonts down to only characters used.
 
 ## Key Facts
-- Author: SuperEric · 赛博大表哥 (https://github.com/supereric918)
+- Author: Eric / 赛博大表哥 (https://github.com/supereric918)
 - License: MIT
 - Core CLI dependencies: Python 3.10+ stdlib only (CSS2 `unicode-range` font subsetting uses stdlib only; optional `pymupdf` for page geometry/ink verification & `poppler` for layout lint)
 - Enforces the 3 Iron Laws of 16:9 HTML-to-PDF: explicit `@page` size, static CSS rules, `screen`-scoped mobile breakpoints
