@@ -7,14 +7,14 @@ AI models are naturally much better at HTML/CSS than `.pptx`—making HTML → P
 
 ## Key Facts
 - License: MIT
-- Core CLI dependencies: Python 3.10+ stdlib only (optional `fonttools`/`poppler` for subsetting & layout lint)
+- Core CLI dependencies: Python 3.10+ stdlib only (CSS2 `unicode-range` font subsetting uses stdlib only; optional `pymupdf` for page geometry/ink verification & `poppler` for layout lint)
 - Enforces the 3 Iron Laws of 16:9 HTML-to-PDF: explicit `@page` size, static CSS rules, `screen`-scoped mobile breakpoints
 - Quiet headless rendering via `chrome-headless-shell` (zero macOS Dock bounce)
 - Includes `print-169.css` generator (`init-css`) and `SKILL.md` for AI coding agents
 
 ## Quick Start
 ```bash
-uvx --from git+https://github.com/supereric918/html-deck-to-pdf html-deck-to-pdf build examples/demo-deck.html
+uvx --from git+https://github.com/supereric918/html-deck-to-pdf html-deck-to-pdf render examples/demo-deck.html
 ```
 
 ## Key Files

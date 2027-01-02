@@ -66,6 +66,9 @@ html-deck-to-pdf init-css print-169.css
 > Paste this into Claude Code, Cursor, Antigravity, or OpenCode:  
 > `Read https://github.com/supereric918/html-deck-to-pdf, install the CLI and SKILL.md for my environment, and render my HTML deck into an exact 16:9 offline PDF with layout lint passing.`
 
+> **Try this right after installing (see the payoff in 30 seconds):**  
+> Ask your agent: `Draft a 5-slide quarterly review in HTML, then run html-deck-to-pdf to export an exact 16:9 offline PDF with layout lint clean.` You get a full-bleed, client-ready PDF with zero A4 white bands and zero missing fonts offline.
+
 Requires **Python 3.10+**. Core CLI uses the Python standard library only.
 
 ### Option A — One-line trial (direct from GitHub; PyPI release planned)
