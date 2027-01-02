@@ -274,9 +274,9 @@ If `html-deck-to-pdf` just saved you from another round of broken print previews
 
 ---
 
-## supereric918 — 2026 Open-Source Series
+## SuperEric · 赛博大表哥 (supereric918) Open-Source Series
 
-Follow **[@supereric918](https://github.com/supereric918)** for upcoming drops · Built by **SuperEric · 赛博大表哥** (`supereric918@gmail.com`) · MIT License
+**[Follow SuperEric · 赛博大表哥 (@supereric918)](https://github.com/supereric918)** for upcoming drops · Built by **SuperEric · 赛博大表哥** (`supereric918@gmail.com`) · MIT License
 
 ### Wave 1 — Live Now
 | Repository | What it does |
@@ -294,4 +294,4 @@ Follow **[@supereric918](https://github.com/supereric918)** for upcoming drops �
 
 ## License
 
-[MIT](LICENSE) © 2026-2027 SuperEric
+[MIT](LICENSE) © 2026-2027 SuperEric · 赛博大表哥
